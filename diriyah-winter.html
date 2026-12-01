@@ -113,6 +113,17 @@
     .loc { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; line-height: 2; }
     .loc strong { color: var(--cyan); }
 
+
+    /* Kashta */
+    .spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .spot { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; transition: .25s; }
+    .spot:hover { border-color: var(--amber); box-shadow: 0 0 20px rgba(255,183,3,.25); transform: translateY(-2px); }
+    .spot h3 { color: var(--amber); text-shadow: 0 0 8px rgba(255,183,3,.6); margin-bottom: 8px; font-size: 1.2rem; }
+    .spot p { color: var(--muted); line-height: 1.8; font-size: .95rem; }
+    .spot .tips { margin-top: 10px; color: var(--cyan); font-size: .85rem; }
+    .spot a { display: inline-block; margin-top: 12px; color: #fff; font-size: .9rem; text-decoration: none; border-bottom: 1px solid var(--pink); }
+    .spot a:focus-visible, .spot a:hover { color: var(--pink); outline: none; }
+
     footer { text-align: center; color: var(--muted); padding: 56px 0 40px; font-size: .9rem; }
 
     @media (max-width: 520px) {
@@ -143,6 +154,12 @@
       <p class="notice">⚠ التواريخ والأوقات وعناوين الجلسات أدناه نماذج توضيحية. عدّلها من كائن <code>EVENT</code> أعلى السكربت في آخر الملف لتطابق البرنامج الرسمي.</p>
     </section>
 
+    <section id="kashta">
+      <h2>أماكن الكشتات</h2>
+      <div class="spots" id="spots"></div>
+      <p class="notice">⚠ هذه اقتراحات عامة. تأكد قبل الذهاب من حالة الطقس والأمطار والسيول، ومن الأنظمة والتصاريح للمواقع المحمية، وحافظ على نظافة المكان وأطفئ النار قبل المغادرة.</p>
+    </section>
+
     <section id="location">
       <h2>الموقع والتواصل</h2>
       <div class="loc" id="loc"></div>
@@ -168,6 +185,13 @@
         { time: '8:00', ap: 'م', title: 'أمسية موسيقية', desc: 'عزف حي وأغانٍ من التراث والمعاصر.', cat: 'music' },
         { time: '9:30', ap: 'م', title: 'سمر الشتاء', desc: 'شعر وقصص حول النار مع مشروبات ساخنة.', cat: 'talk' }
       ],
+      kashta: [
+        { name: 'روضة خريم', desc: 'روضة مفتوحة شمال الرياض تخضرّ بعد الأمطار، ومن أشهر مواقع الكشتات الشتوية.', tips: 'الأفضل: بعد موسم الأمطار' },
+        { name: 'روضة التنهات', desc: 'روضة واسعة تناسب العوائل والجلسات الطويلة وإيقاد النار.', tips: 'الأفضل: العصر حتى المساء' },
+        { name: 'وادي حنيفة', desc: 'الوادي الذي تقع عليه الدرعية، فيه ممرات ومساحات خضراء قريبة من الفعالية.', tips: 'الأفضل: مع الفعالية في المساء' },
+        { name: 'الثمامة', desc: 'برّ مفتوح قريب من الرياض مناسب للكشتات القصيرة والمشي.', tips: 'الأفضل: عطلة نهاية الأسبوع' },
+        { name: 'رمال ثادق', desc: 'كثبان رملية للتطعيس والتخييم الليلي بعيدًا عن أضواء المدينة.', tips: 'الأفضل: ليلًا لرؤية النجوم' }
+      ],
       location: [
         ['الموقع', 'الدرعية — الرياض، المملكة العربية السعودية'],
         ['التواصل', '[رقم الهاتف أو البريد]'],
@@ -189,6 +213,14 @@
          <div><h3>${esc(s.title)}<span class="chip ${esc(s.cat)}">${esc(EVENT.categories[s.cat] || '')}</span></h3><p>${esc(s.desc)}</p></div>`);
       card.dataset.cat = s.cat;
       $('sessions').appendChild(card);
+    });
+
+
+    EVENT.kashta.forEach(k => {
+      const q = encodeURIComponent(k.name + ' السعودية');
+      $('spots').appendChild(el('article', 'spot',
+        `<h3>${esc(k.name)}</h3><p>${esc(k.desc)}</p><div class="tips">${esc(k.tips)}</div>
+         <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">افتح في الخرائط ↗</a>`));
     });
 
     Object.entries(EVENT.categories).forEach(([key, label], i) => {
